@@ -1,31 +1,158 @@
 # Enhancement One: Software Design and Engineering
 
-**Artifact:** Scalable, the Android weight-tracking app I built in Java for CS 360: Mobile Architecture and Programming
+**Artifact:** Scalable, an Android weight-tracking app written in Java
 
-**Original version:** [Scalable as built in CS 360](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-360-Mobile-Architecture-and-Programming/Randall_Matthew_Scalable) ([course page](../../CS-360-Mobile-Architecture-and-Programming))
+| | |
+|---|---|
+| **Original version** | [Browse the CS 360 code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-360-Mobile-Architecture-and-Programming/Randall_Matthew_Scalable) · [CS 360 course page](../../CS-360-Mobile-Architecture-and-Programming) |
+| **Enhanced version** | [Browse the enhanced code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-499-Computer-Science-Capstone/Enhancement-One/Randall_Matthew_Scalable_Enhanced) · [Download the project as a ZIP](Randall_Matthew_Scalable_Enhanced.zip) |
+| **Code review** | [Watch the code review](../#code-review), where I walk through the original app and plan this enhancement |
 
-**Enhanced version:** [Randall_Matthew_Scalable_Enhanced](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-499-Computer-Science-Capstone/Enhancement-One/Randall_Matthew_Scalable_Enhanced) (or [download it as a ZIP](Randall_Matthew_Scalable_Enhanced.zip) to open in Android Studio)
+## Before and After at a Glance
 
-## The Artifact
+| | Original (CS 360) | Enhanced (CS 499) |
+|---|---|---|
+| **Structure** | Logic lived inside the screens. The weight log screen was 535 lines and handled navigation, database calls, goal rules, the summary card, and the text message. | Model-View-ViewModel with a repository layer. The weight log screen only displays data and has no database code. |
+| **Database work** | Most reads and writes ran on the main thread. | Every database call runs on one background thread, and failures are reported as errors. |
+| **Input rules** | Written separately on several screens. | One `InputValidator` that every layer checks against. |
+| **Failed sign-ins** | Unlimited. | Locked after five in a row, with each lockout doubling from one minute up to one hour. |
+| **Unknown usernames** | Answered faster than real ones, which revealed which usernames existed. | Same timing and same message as a wrong password. |
+| **Sessions** | Never expired. | Expire twelve hours after sign-in. |
+| **Cloud backups** | Included the whole database, password hashes and weight history included. | Leave out the database and the session file. |
+| **Tests** | 17 unit tests, none of which could reach the logic inside the screens. | 89 unit tests plus 4 instrumented tests that run the database migration on a real phone. |
 
-Scalable lets someone create an account, log one weigh-in a day in a grid, set a goal weight, and opt in to a text message when they reach that goal, with everything stored in a SQLite database on the phone. The original app worked, and it already stored passwords as salted PBKDF2 hashes and used parameterized queries. Because I built it one screen at a time as CS 360 moved from module to module, though, most of its logic ended up living inside the screens themselves.
+The app looks and works the same for the person using it, which was the point. The goal was to change how it is built without losing a single feature.
 
-When I reviewed the code for this capstone, I found that the main weight log screen was 535 lines long and handled navigation, database reads and writes, the goal rules, the summary card, and the text message all in one class. Most database work ran on the main thread, the same input rules were written separately on several screens, there was no limit on failed sign-ins, a session never expired, and the backup rules copied the whole database, including password hashes and weight history, into the user's cloud backup. That is the kind of working-but-tangled code a developer usually walks into when joining a team, which is why I chose it for this category.
+## Narrative
 
-## What I Changed
+### Artifact Description
 
-- **MVVM architecture with a repository layer.** I restructured the app into the Model-View-ViewModel pattern that Android's architecture guide recommends. Four repositories (accounts, weigh-ins, goals, and text settings) now own all database access and run it on a single background thread, and each screen has a ViewModel that holds its state, so the screens only display data and pass the user's actions back. A failed database call is reported as an error instead of an empty list, so a failure can't be mistaken for a user with no weigh-ins.
-- **One place for every input rule.** An `InputValidator` class holds the weight range, date rules, username and password lengths, and phone number format, and the screens, ViewModels, and repositories all check against it. Writing its tests turned up a bug in the original app, where the word "NaN" slipped past the weight range check.
-- **Login throttling.** A `LoginThrottle` locks an account after five wrong passwords in a row, with each later lockout doubling from one minute up to one hour. A version 2 database migration adds the lockout columns without losing any existing accounts, weigh-ins, or goals.
-- **Closing a timing leak.** The original sign-in answered faster for a username that didn't exist, which revealed which usernames were real. An unknown username now takes the same path and gets the same message as a wrong password.
-- **Session expiry and backup rules.** Sessions expire twelve hours after sign-in, and the backup rules now leave the database and the session file out of cloud backups, following OWASP's MASVS-STORAGE-2 guidance on keeping sensitive data from leaking through backups.
-- **Tests.** The original project had 17 unit tests, and none of them could reach the decisions made inside the screens. The enhanced project has 89 unit tests, plus 4 instrumented tests that run the database migration on a real phone.
+The artifact for this enhancement is Scalable, an Android weight-tracking app that I built in Java for CS 360: Mobile Architecture and Programming in October 2026. Scalable lets a user create an account, log one weigh-in per day in a grid, set a goal weight, and opt in to a text message when they reach that goal, and everything it stores stays on the phone in a local SQLite database. The original version already stored passwords as salted PBKDF2 hashes and used parameterized queries, but because I built the app one screen at a time as the course moved through each module, most of its logic ended up living inside the screens themselves.
 
-## What It Shows
+### Justification for Inclusion
 
-This enhancement shows that I can take working software and reorganize it around an industry-standard architecture without losing any of its features, work within Android's threading model, migrate a database safely, and verify each change with automated tests. The throttling, the timing fix, session expiry, and the backup rules come from looking at the app the way an attacker would and closing each path I found. It covers Outcome 4 (well-founded techniques and tools), Outcome 5 (a security mindset), and Outcome 1, since a layered design with clear interfaces is much easier for a team to divide up, review, and test.
+I chose Scalable because it was working software with real structural and security problems, which is the situation most developers walk into when they join a team. My code review found the problems listed in the table above, and fixing them without losing any of the app's features let me show the kind of design work that matters in a professional codebase. Since Scalable handles personal health data, the work also lines up with the secure application development I want to pursue in my career.
 
-The part I found most satisfying was seeing the benefit of the structure for myself rather than just following a best practice. In the original app, the only way to confirm that the goal message appeared exactly once was to tap through the app and watch, and now a test checks it in a fraction of a second every time the code changes. A sign-in that is still running when the phone is rotated now finishes and shows its result, where the original app quietly threw that result away.
+To improve the artifact, I re-architected it into the Model-View-ViewModel (MVVM) pattern with a repository layer. Android's architecture guide calls separation of concerns the most important principle, with an app divided into layers that have clearly defined responsibilities, and it says a class doing long-running work should be responsible for moving that work to the right thread (Android Developers, 2026). I added four repositories, for accounts, weigh-ins, goals, and text settings, that run every database call on a single background thread. When a database call fails, the repository reports an error instead of returning an empty list, so a failure can never be mistaken for a user who simply has no weigh-ins yet. On top of the repositories, each screen now has a ViewModel that holds its state in LiveData, so the screens only display data and pass the user's actions back.
+
+**Before:** the weight log screen saved a weigh-in itself, on the main thread, and then reloaded everything from the database before it could update the screen.
+
+```java
+// WeightLogFragment.java (CS 360)
+private void saveEntry(WeightEntry existing, WeightEntry replaced, LocalDate date, float weight) {
+    boolean wasReached = isGoalReached();
+    long entryId = existing != null ? existing.getId() : -1L;
+    long replacedId = replaced != null ? replaced.getId() : -1L;
+    boolean saved = weightDao.saveEntry(userId, entryId, replacedId, date, weight);
+    reloadFromDatabase();
+    ...
+}
+```
+
+**After:** the ViewModel hands the save to the repository, which runs it on the database thread and calls back with either a result or an error. The screen only reacts to what the ViewModel reports.
+
+```java
+// WeightLogViewModel.java (CS 499)
+weightRepository.saveEntry(userId, entryId, replacedId, date, weight,
+        new RepositoryCallback<Boolean>() {
+            @Override
+            public void onSuccess(Boolean saved) {
+                reload(() -> afterSave(Boolean.TRUE.equals(saved), editing, wasReached));
+            }
+
+            @Override
+            public void onError(Exception error) {
+                RepositoryCallback.super.onError(error);
+                notice.postValue(new Event<>(new Notice(Notice.Type.SAVE_FAILED, null)));
+            }
+        });
+```
+
+I also added an `InputValidator` class that holds every input rule in one place, including the 50 to 700 pound weight range, weigh-in dates, username and password lengths, and phone numbers. The screens, the ViewModels, and the repositories all check input against it, so a rule now changes in a single line and every layer agrees. Writing tests for it turned up a bug in the original app, because Java's number parser accepts the word "NaN," and NaN passed the old range check since every comparison with it is false.
+
+**Before:** "NaN" parses without an error, and both comparisons in the range check are false for it, so typing "NaN" as a weight got past the check.
+
+```java
+// WeightEntryDialogFragment.java (CS 360)
+weight = Float.parseFloat(getWeightText());
+...
+if (weight < MIN_WEIGHT || weight > MAX_WEIGHT) {
+    binding.weightLayout.setError(getString(R.string.entry_weight_error));
+    return;
+}
+```
+
+**After:** the validator refuses anything that is not a finite number before the range is ever checked.
+
+```java
+// InputValidator.java (CS 499)
+float value = Float.parseFloat(text.trim());
+// Java's parser accepts the words "NaN" and "Infinity". Neither is a weight, and NaN
+// would slip past a plain range check because every comparison with it is false.
+return Float.isFinite(value) ? value : null;
+```
+
+The security work centers on a `LoginThrottle` class that locks an account after five wrong passwords in a row, with each later lockout lasting twice as long as the one before, from one minute up to one hour. The lockout state is stored in three new columns that a version 2 database migration adds to the users table without losing any existing accounts, weigh-ins, or goals. While building the sign-in flow, I also noticed that the original code returned almost immediately for a username that did not exist but spent time hashing for one that did, so the response time revealed which usernames were real.
+
+**Before:** for an unknown username, the stored hash is null, so the check returns right away without doing the slow hashing a real account gets.
+
+```java
+// UserDao.java and PasswordHasher.java (CS 360)
+return PasswordHasher.verify(password, storedHash) ? userId : NO_USER;
+...
+public static boolean verify(char[] password, String stored) {
+    if (stored == null) {
+        return false;
+    }
+```
+
+**After:** an unknown username runs one full password hash against a placeholder, gets the same message as a wrong password, and is throttled the same way.
+
+```java
+// SqliteAuthRepository.java (CS 499)
+// Spend the same time a real check would. The result is ignored on purpose.
+PasswordHasher.verify(password, placeholderHash());
+
+LoginThrottle.State next = throttle.recordFailure(state);
+unknownUsers.put(key, next);
+return throttle.isLocked(next)
+        ? SignInResult.locked(throttle.remaining(next))
+        : SignInResult.invalid();
+```
+
+Sessions now record a sign-in time and expire after twelve hours, and the backup rules exclude both the database and the session file, which addresses the kind of leakage OWASP describes in MASVS-STORAGE-2, where an app must prevent sensitive data from leaking through system features such as backups (OWASP Foundation, n.d.-b).
+
+Finally, the enhancement made the app's logic testable. The original project had 17 unit tests, and none of them could reach the decisions inside the screens. The enhanced project has 89 unit tests and four instrumented tests that run the database migration on a real phone. The throttle and session tests use an injectable clock, so a lockout or an expired session can be checked without waiting for it, and the ViewModel tests run against in-memory fake repositories, which lets them check things like the goal message appearing exactly once without a phone or a database.
+
+### Reflection on the Enhancement Process
+
+The biggest thing I learned is how much easier code is to trust once its logic is separated from the screen. In the original app, the only way to confirm that the goal message appeared once and only once was to tap through the app and watch, but now a test checks it in a fraction of a second every time the code changes. Seeing that benefit firsthand meant more to me than following MVVM because it is considered a best practice. I also learned a lot about Android's threading model. Repository results arrive on the background thread, so the ViewModels update their LiveData with `postValue`, and the fields shared between threads are marked `volatile` so each thread sees the other's changes. One-time messages such as snackbars also have to be handled differently from screen state, because LiveData hands its latest value to a screen whenever it is rebuilt, which would show the same snackbar again after every rotation. I solved that by wrapping one-time messages in a small `Event` class that can only be read once.
+
+The hardest part was getting the order of background work right. After a save, the app has to reload the weigh-ins before it can decide whether that save reached the goal, and a goal set before any weigh-ins existed has to take its starting point from the first one added afterward. With everything running asynchronously, I had to chain those steps carefully on the single database thread so each one saw the results of the last. Another challenge was changing every screen without breaking behavior that already worked. I handled that by building the enhancement in stages, starting with the validator and the throttle, then the repositories and the migration, and finally the ViewModels, and after each stage I ran the full test suite and walked through every screen on my phone, including the lockout itself.
+
+The work also involved trade-offs that I had to think through rather than just code. Excluding the database from backups means a user's history no longer follows them to a new phone, but for health data in an app with no server of its own, I decided that keeping the data on the device was the safer default. The twelve-hour session length is a balance between convenience and security, and I kept it as a single constant so it is easy to adjust. The lockout also relies on the phone's clock, which a user can change, because Android's elapsed-time counter resets when the phone restarts and would end every lockout on a reboot. I documented that limit in the code instead of hiding it, since I think being honest about what a security control does not cover is part of having a security mindset.
+
+**How I used feedback.** In the feedback on my code review, my instructor pointed out that showing the running app next to the code made the review easier to follow, because how an interface behaves matters as much as how its code reads. I carried that into this page by pairing each change with the code before and after it, so the difference can be seen and not just described. The feedback on this enhancement highlighted the value of seeing MVVM's benefits in practice and noted that the unit tests are the kind of work employers look for. No changes were requested, so I kept the design as submitted and focused on presenting it clearly here.
+
+### Course Outcomes
+
+In Module One, I planned for this enhancement to meet Outcomes 1, 4, and 5, and I believe it fully meets all three.
+
+- **Outcome 4 (well-founded techniques and tools):** MVVM, repositories, LiveData, background threading, schema migrations, and automated testing are standard tools in professional Android development, and the 89 unit tests and the migration test show that the changes were verified rather than assumed.
+- **Outcome 5 (security mindset):** The login throttle, the timing fix for unknown usernames, session expiry, and the backup exclusions each close a specific attack the original app allowed, and checking input in the screens, the ViewModels, and the repositories means no single missed check lets bad data reach the database. OWASP's MASVS-AUTH-2 control says an app that relies on local authentication must perform it securely according to platform best practices (OWASP Foundation, n.d.-a), and since Scalable has no server, its local sign-in is the only thing protecting a user's history.
+- **Outcome 1 (collaborative environments):** The layered design with clear interfaces is easier for a team to divide up and review, because one developer could work on a screen while another works on a repository, and the fakes let each person test their part independently. Every new class also has a header and comments that explain not only what it does but why.
+- **Outcome 2 (communication):** This narrative and the code review partially meet it, and it will be fully met across the finished ePortfolio and my professional self-assessment.
+- **Outcome 3 (algorithms and data structures)** was not a goal of this enhancement. I deliberately left the linear searches and the full grid redraw in place, since replacing them with indexed data structures is the focus of Enhancement Two.
+
+I did not move the data layer from SQLiteOpenHelper to the Room library, which I had listed in my plan as optional. Because the screens and ViewModels now depend only on the repository interfaces, the SQLite classes could be swapped for Room later without changing any of them.
+
+### References
+
+Android Developers. (2026, October 5). *Guide to app architecture*. https://developer.android.com/topic/architecture
+
+OWASP Foundation. (n.d.-a). *MASVS-AUTH-2*. OWASP Mobile Application Security. https://mas.owasp.org/MASVS/controls/MASVS-AUTH-2/
+
+OWASP Foundation. (n.d.-b). *MASVS-STORAGE-2*. OWASP Mobile Application Security. https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-2/
 
 ## Built With
 
