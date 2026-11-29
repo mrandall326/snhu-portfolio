@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    File:    data_extraction_rules.xml
+    Project: Scalable, a weight-tracking app (Option 3)
+    Course:  CS 360 Mobile Architecture and Programming
+             Southern New Hampshire University
+    Author:  Matthew Randall
+    Created: October 2, 2026
+    Updated: November 12, 2026 (CS 499 Computer Science Capstone)
+-->
+<!--
+    Backup rules for Android 12 and newer.
+
+    The database holds password hashes and each user's weight history, which is personal health
+    data, so it is excluded from both the user's cloud backup and direct transfers to a new phone.
+    The session file is excluded too, so a signed-in session can never be restored onto another
+    device. Scalable keeps all of its data on the phone, and these rules make sure backups don't
+    quietly copy it somewhere else.
+
+    The trade-off is that a user's history doesn't follow them to a new phone. For an app that
+    stores health data with no server of its own, keeping that data on the device is the safer
+    default.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="scalable_session.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="scalable_session.xml" />
+    </device-transfer>
+</data-extraction-rules>

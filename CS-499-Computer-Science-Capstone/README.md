@@ -12,9 +12,15 @@ Before starting any of the enhancements, I recorded a code review that walks thr
 
 [Watch or download the code review video](Code-Review/Randall_Matthew_CS499_Code_Review.mp4) (about 34 minutes, MP4)
 
+## Enhancement One: Software Design and Engineering
+
+For the first enhancement, I took Scalable, the Android weight-tracking app I built for CS 360, and restructured it into the MVVM architecture with a repository layer that moves all database work off the main thread. Along the way I gathered every input rule into one validator, added login throttling with escalating lockouts, closed a timing leak that revealed which usernames existed, added session expiry, kept the database out of cloud backups, and grew the test suite from 17 unit tests to 89 plus 4 instrumented migration tests.
+
+[Read the full write-up and browse the code](Enhancement-One) · [Original CS 360 version](../CS-360-Mobile-Architecture-and-Programming)
+
 ## Planned Artifacts
 
-These are the artifacts and enhancements I plan to complete over the term:
+These are the artifacts and enhancements I planned for the term:
 
 - **Software design and engineering:** Scalable, the Android weight-tracking app from [CS 360](../CS-360-Mobile-Architecture-and-Programming), restructured into the MVVM architecture with a repository layer, background database work, centralized input validation, and security hardening such as login throttling and session expiry.
 - **Algorithms and data structures:** Scalable again, with its weigh-in history moved into indexed data structures and new trend analysis, including a sliding-window moving average and a projected goal date.

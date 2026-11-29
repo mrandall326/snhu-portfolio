@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    File:    backup_rules.xml
+    Project: Scalable, a weight-tracking app (Option 3)
+    Course:  CS 360 Mobile Architecture and Programming
+             Southern New Hampshire University
+    Author:  Matthew Randall
+    Created: October 2, 2026
+    Updated: November 12, 2026 (CS 499 Computer Science Capstone)
+-->
+<!--
+    Backup rules for Android 11 and older, where Android reads this file instead of
+    data_extraction_rules.xml. Scalable needs Android 14 or newer, so in practice that file is the
+    one that applies, but the manifest still points here and the two are kept consistent: the
+    database (password hashes and weight history) and the session file are left out of backups.
+-->
+<full-backup-content>
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="scalable_session.xml" />
+</full-backup-content>
