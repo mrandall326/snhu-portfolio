@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    File:    AndroidManifest.xml (debug builds only)
+    Project: Scalable, a weight-tracking app (Option 3)
+    Course:  CS 499 Computer Science Capstone
+             Southern New Hampshire University
+    Author:  Matthew Randall
+    Created: November 19, 2026
+-->
+<!--
+    Android merges this file into the main manifest for debug builds only, so the demo account
+    loader below never reaches a release build.
+
+    A content provider is created when the app process starts, before any screen opens, which
+    makes it a simple way to run the loader at launch without adding an Application class to the
+    main code. It shares no data: exported="false" keeps other apps out, and every query method
+    returns nothing.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <provider
+            android:name=".DemoDataProvider"
+            android:authorities="${applicationId}.demodata"
+            android:exported="false" />
+    </application>
+
+</manifest>

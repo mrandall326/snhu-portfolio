@@ -18,6 +18,12 @@ For the first enhancement, I took Scalable, the Android weight-tracking app I bu
 
 [Read the full write-up and browse the code](Enhancement-One) · [Original CS 360 version](../CS-360-Mobile-Architecture-and-Programming)
 
+## Enhancement Two: Algorithms and Data Structures
+
+For the second enhancement, I went back to Scalable and changed how it stores, finds, and analyzes a user's weigh-in history. The weigh-ins now live in a `TreeMap` indexed by date and a `HashMap` indexed by ID instead of a plain list that every save searched from the front, the grid uses `DiffUtil` so only the rows that changed are redrawn, and the summary card adds a 7-day average, a weekly rate from a 28-day least-squares trend line, and a projected goal date. On ten years of simulated weigh-ins, finding an entry by ID went from about 1.5 microseconds to 11 nanoseconds, and the project grew to 124 unit tests.
+
+[Read the full write-up and browse the code](Enhancement-Two) · [Original CS 360 version](../CS-360-Mobile-Architecture-and-Programming)
+
 ## Planned Artifacts
 
 These are the artifacts and enhancements I planned for the term:
