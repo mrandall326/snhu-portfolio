@@ -22,6 +22,27 @@
 
 At ten years of data, finding an entry by ID went from about 1.5 microseconds to 11 nanoseconds, and the gap keeps widening as the history grows.
 
+## The App Running
+
+These screenshots are from the enhanced app on my Pixel 9. The first two use the debug-only demo account with ten years of simulated weigh-ins, and the third is a new account with a single weigh-in.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="screenshots/summary-card-trend.png" width="260" alt="Summary card showing a 7-day average of 193.3 pounds, a trend of down 0.2 pounds a week, and a projected goal date of July 12, 2027">
+      <br>The summary card with the 7-day average, the weekly rate from the 28-day trend line, and the projected goal date.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="screenshots/weigh-in-history.png" width="260" alt="The weigh-in grid scrolled partway through a long history, with the change from the previous weigh-in shown on each row">
+      <br>The grid partway through the history. Each row shows the change from the weigh-in before it, which is why the adapter compares an entry together with its neighbor.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="screenshots/not-enough-data.png" width="260" alt="Summary card on a new account saying to log 13 more weigh-ins within four weeks to see the trend">
+      <br>With too few weigh-ins, the card says how many more it needs instead of showing a trend it can't support.
+    </td>
+  </tr>
+</table>
+
 ## Narrative
 
 ### Artifact Description
@@ -163,7 +184,7 @@ The trend line brought its own challenges. I had to decide what the card should 
 
 Two details of the design changed from my plan as I built it. My plan said the app would update the indexes in place after a save instead of reloading, but I kept the reload from the database and rebuild the indexes each time, because the database is the source of truth and an index that never changes is safe to share between threads. Rebuilding takes a third of a millisecond for ten years of data, so I judged it the better trade. I had also planned a running-sum sliding window over the whole series for the moving average, but the summary card only shows the current 7-day average, so a single range query over the last seven days gives the same answer in O(log n + k). A running-sum series would make sense if I later add a chart of the full history.
 
-**How I used feedback.** In the feedback on my Module One plan, my instructor suggested using an LLM to generate a large test data set so the change could be measured on realistic data rather than a few hand-entered weigh-ins. That suggestion shaped this enhancement, since it led to the ten-year data set, the benchmark in Table 1, and the demo account. The feedback on this enhancement highlighted the timing tests on a large data set and the extra unit tests, and no changes were requested, so I kept the design as submitted. On this page I carried over the approach from my code review feedback of showing the code before and after each change, so the difference in each data structure can be seen and not just described.
+**How I used feedback.** In the feedback on my Module One plan, my instructor suggested using an LLM to generate a large test data set so the change could be measured on realistic data rather than a few hand-entered weigh-ins. That suggestion shaped this enhancement, since it led to the ten-year data set, the benchmark in Table 1, and the demo account. The feedback on this enhancement highlighted the timing tests on a large data set and the extra unit tests, and no changes were requested, so I kept the design as submitted. On this page I carried over the approach from my code review feedback by showing the code before and after each change, along with screenshots of the app running, so the difference can be seen and not just described.
 
 ### AI Usage Disclosure
 

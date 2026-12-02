@@ -23,6 +23,27 @@
 
 The app looks and works the same for the person using it, which was the point. The goal was to change how it is built without losing a single feature.
 
+## The App Running
+
+These screenshots are from the enhanced app on my Pixel 9.
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="screenshots/weight-log.png" width="260" alt="The weight log screen with a goal of 150 pounds, two weigh-ins, and a Weigh-in saved message">
+      <br>The weight log after saving a weigh-in. The save now runs on a background thread through the repository, and the screen only shows the result.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="screenshots/sign-in-lockout.png" width="260" alt="The sign-in screen saying too many attempts, sign-in is paused for 1 minute, with the Sign in button disabled">
+      <br>The login throttle after five wrong passwords in a row. The first lockout lasts one minute, and each one after it doubles, up to one hour.
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="screenshots/weight-validation.png" width="260" alt="The Add weigh-in dialog with a weight of 0 and the error Enter a weight between 50 and 700 lb">
+      <br>The weigh-in dialog refusing a weight outside the 50 to 700 pound range. The rule comes from the shared InputValidator, which the ViewModel and repository check as well.
+    </td>
+  </tr>
+</table>
+
 ## Narrative
 
 ### Artifact Description
@@ -132,7 +153,7 @@ The hardest part was getting the order of background work right. After a save, t
 
 The work also involved trade-offs that I had to think through rather than just code. Excluding the database from backups means a user's history no longer follows them to a new phone, but for health data in an app with no server of its own, I decided that keeping the data on the device was the safer default. The twelve-hour session length is a balance between convenience and security, and I kept it as a single constant so it is easy to adjust. The lockout also relies on the phone's clock, which a user can change, because Android's elapsed-time counter resets when the phone restarts and would end every lockout on a reboot. I documented that limit in the code instead of hiding it, since I think being honest about what a security control does not cover is part of having a security mindset.
 
-**How I used feedback.** In the feedback on my code review, my instructor pointed out that showing the running app next to the code made the review easier to follow, because how an interface behaves matters as much as how its code reads. I carried that into this page by pairing each change with the code before and after it, so the difference can be seen and not just described. The feedback on this enhancement highlighted the value of seeing MVVM's benefits in practice and noted that the unit tests are the kind of work employers look for. No changes were requested, so I kept the design as submitted and focused on presenting it clearly here.
+**How I used feedback.** In the feedback on my code review, my instructor pointed out that showing the running app next to the code made the review easier to follow, because how an interface behaves matters as much as how its code reads. I carried that into this page by pairing each change with the code before and after it and adding screenshots of the enhanced app running, so the difference can be seen and not just described. The feedback on this enhancement highlighted the value of seeing MVVM's benefits in practice and noted that the unit tests are the kind of work employers look for. No changes were requested, so I kept the design as submitted and focused on presenting it clearly here.
 
 ### Course Outcomes
 
