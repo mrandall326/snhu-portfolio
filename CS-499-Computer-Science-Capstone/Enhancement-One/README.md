@@ -157,7 +157,7 @@ The work also involved trade-offs that I had to think through rather than just c
 
 ### AI Usage Disclosure
 
-I used Claude, an AI assistant made by Anthropic, to write code for this enhancement, following the design I laid out in my Module One plan and code review. That design called for moving the app to MVVM, adding repositories that run the database work on a background thread, gathering the input rules into one validator, and adding the login throttle with its database migration, session expiry, backup rules that leave out the database, and JUnit tests. I ran the full test suite in Android Studio after each stage, ran the migration tests on my phone, and walked through every screen there, including the lockout. I also used Claude to help draft and edit this narrative.
+I used Claude, an AI assistant made by Anthropic, to write code for this enhancement, following the design I laid out in my Module One plan and code review. That design called for moving the app to MVVM, adding repositories that run the database work on a background thread, gathering the input rules into one validator, and adding the login throttle with its database migration, session expiry, backup rules that leave out the database, and JUnit tests. I reviewed all of the code, ran the full test suite in Android Studio after each stage, ran the migration tests on my phone, and walked through every screen there, including the lockout. I also used Claude to help draft and edit this narrative.
 
 ### Course Outcomes
 
