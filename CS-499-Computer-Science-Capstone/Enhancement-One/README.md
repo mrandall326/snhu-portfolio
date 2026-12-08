@@ -155,6 +155,10 @@ The work also involved trade-offs that I had to think through rather than just c
 
 **How I used feedback.** In the feedback on my code review, my instructor pointed out that showing the running app next to the code made the review easier to follow, because how an interface behaves matters as much as how its code reads. I carried that into this page by pairing each change with the code before and after it and adding screenshots of the enhanced app running, so the difference can be seen and not just described. The feedback on this enhancement highlighted the value of seeing MVVM's benefits in practice and noted that the unit tests are the kind of work employers look for. No changes were requested, so I kept the design as submitted and focused on presenting it clearly here.
 
+### AI Usage Disclosure
+
+I used Claude, an AI assistant made by Anthropic, to write code for this enhancement, following the design I laid out in my Module One plan and code review. That design called for moving the app to MVVM, adding repositories that run the database work on a background thread, gathering the input rules into one validator, and adding the login throttle with its database migration, session expiry, backup rules that leave out the database, and JUnit tests. I ran the full test suite in Android Studio after each stage, ran the migration tests on my phone, and walked through every screen there, including the lockout. I also used Claude to help draft and edit this narrative.
+
 ### Course Outcomes
 
 In Module One, I planned for this enhancement to meet Outcomes 1, 4, and 5, and I believe it fully meets all three.

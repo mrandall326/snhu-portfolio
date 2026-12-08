@@ -1,0 +1,8 @@
+# Real passwords live here. Only .env.example belongs in the repository.
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

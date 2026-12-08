@@ -24,12 +24,8 @@ For the second enhancement, I went back to Scalable and changed how it stores, f
 
 [Read the full write-up and browse the code](Enhancement-Two) · [Original CS 360 version](../CS-360-Mobile-Architecture-and-Programming)
 
-## Planned Artifacts
+## Enhancement Three: Databases
 
-These are the artifacts and enhancements I planned for the term:
+For the third enhancement, I took the Grazioso Salvare dashboard I built for CS 340, which helps a client find search-and-rescue dogs in about 10,000 animal shelter records, and rebuilt it as a standalone application on a MongoDB server I configure myself. The rescue searches now use an index designed around them, so finding 23 water rescue dogs reads 23 records instead of 9,999. Aggregation pipelines do the work that used to happen in Python, a schema validator checks the data, and the dashboard logs in with a read-only account behind an allow-list that checks every query. The project has 106 automated tests.
 
-- **Software design and engineering:** Scalable, the Android weight-tracking app from [CS 360](../CS-360-Mobile-Architecture-and-Programming), restructured into the MVVM architecture with a repository layer, background database work, centralized input validation, and security hardening such as login throttling and session expiry.
-- **Algorithms and data structures:** Scalable again, with its weigh-in history moved into indexed data structures and new trend analysis, including a sliding-window moving average and a projected goal date.
-- **Databases:** The Grazioso Salvare dashboard from [CS 340](../CS-340-Client-Server-Development), rebuilt as a standalone application on a MongoDB server I set up myself, with schema validation, indexes designed around its queries, aggregation pipelines, and least-privilege database access.
-
-As each enhancement is completed, I will add it here alongside the original version so the two can be compared.
+[Read the full write-up and browse the code](Enhancement-Three) · [Original CS 340 version](../CS-340-Client-Server-Development)

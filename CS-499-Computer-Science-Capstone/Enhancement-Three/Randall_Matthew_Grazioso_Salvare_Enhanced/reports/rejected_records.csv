@@ -1,0 +1,2 @@
+rec_num,animal_id,reason
+8055,A749253,age_upon_outcome_in_weeks = -7.04335317460317 breaks the schema rule for age_upon_outcome_in_weeks
