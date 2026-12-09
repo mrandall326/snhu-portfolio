@@ -1,5 +1,7 @@
 # Enhancement Two: Algorithms and Data Structures
 
+[Home](../../) · [Code Review](../#code-review) · [Enhancement One](../Enhancement-One) · **Enhancement Two** · [Enhancement Three](../Enhancement-Three)
+
 **Artifact:** Scalable, an Android weight-tracking app written in Java
 
 | | |
@@ -196,7 +198,7 @@ In Module One, I planned for this enhancement to meet Outcomes 3 and 4, and I be
 
 - **Outcome 3 (algorithmic principles and design trade-offs):** I found where the app's cost grew with its data, chose each structure for the operation it actually performs, and backed the choice with measurements instead of only Big O reasoning. I also weighed the trade-offs, such as the extra memory for the second index and the decision to keep a sorted tree rather than a sorted `ArrayList`, which would also allow O(log n) lookups but must shift every later element on each insert or delete.
 - **Outcome 4 (well-founded techniques and tools):** Java's collections framework, `ListAdapter` and `DiffUtil`, and benchmark-backed unit tests are standard professional tools, and the debug-only demo account is a common way to exercise an app with realistic data without shipping test code or test data in the release build.
-- **Outcome 2 (communication):** This narrative and the timing table continue to support it, and it will be fully met across the finished ePortfolio and my professional self-assessment.
+- **Outcome 2 (communication):** This narrative and the timing table continue to support it, and it is fully met across the finished ePortfolio and my [professional self-assessment](../../#professional-self-assessment).
 - **Outcomes 1 and 5** were not goals of this enhancement, since Enhancement One already covered collaboration through its layered design and security through its sign-in and storage hardening. The benchmark's word-for-word copy of the original loops does help a reviewer confirm that the new code returns the same results as the old, and keeping the demo account and its data out of release builds means none of it reaches a real user's phone.
 
 ### References
@@ -206,6 +208,13 @@ Android Developers. (n.d.). *DiffUtil*. Android API reference. https://developer
 Myers, E. W. (1986). An O(ND) difference algorithm and its variations. *Algorithmica, 1*(2), 251–266. https://doi.org/10.1007/BF01840446
 
 Oracle. (n.d.). *TreeMap (Java SE 17 & JDK 17)*. https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeMap.html
+
+## How to Run It
+
+1. Download the [project ZIP](Randall_Matthew_Scalable_Enhanced.zip) and unzip it.
+2. Open the `Randall_Matthew_Scalable_Enhanced` folder in a current version of Android Studio and let Gradle finish syncing.
+3. Run the app on an emulator or phone with Android 14 (API 34) or newer.
+4. To see ten years of simulated data, sign in to the debug build as `demo` with the password `demo1234`. That account does not exist in release builds.
 
 ## Built With
 

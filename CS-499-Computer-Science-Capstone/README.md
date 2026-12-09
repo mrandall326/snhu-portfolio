@@ -1,6 +1,8 @@
 # CS 499 — Computer Science Capstone
 
-CS 499 is the final course in my Computer Science program. In it, I take work from earlier courses and enhance it in three areas of computer science: software design and engineering, algorithms and data structures, and databases. The finished ePortfolio will include a recorded code review, the original and enhanced versions of each artifact, a narrative explaining each enhancement, and a professional self-assessment, all presented on GitHub Pages by the end of the term.
+[Home](../) · [Code Review](#code-review) · [Enhancement One](Enhancement-One) · [Enhancement Two](Enhancement-Two) · [Enhancement Three](Enhancement-Three)
+
+For my capstone, I took work from earlier courses and enhanced it in three areas of computer science: software design and engineering, algorithms and data structures, and databases. This page has the code review I recorded before starting and a summary of each enhancement, with links to the full write-ups and the code before and after. My professional self-assessment is on the [home page](../#professional-self-assessment).
 
 ## Code Review
 

@@ -1,5 +1,7 @@
 # Enhancement One: Software Design and Engineering
 
+[Home](../../) · [Code Review](../#code-review) · **Enhancement One** · [Enhancement Two](../Enhancement-Two) · [Enhancement Three](../Enhancement-Three)
+
 **Artifact:** Scalable, an Android weight-tracking app written in Java
 
 | | |
@@ -166,7 +168,7 @@ In Module One, I planned for this enhancement to meet Outcomes 1, 4, and 5, and 
 - **Outcome 4 (well-founded techniques and tools):** MVVM, repositories, LiveData, background threading, schema migrations, and automated testing are standard tools in professional Android development, and the 89 unit tests and the migration test show that the changes were verified rather than assumed.
 - **Outcome 5 (security mindset):** The login throttle, the timing fix for unknown usernames, session expiry, and the backup exclusions each close a specific attack the original app allowed, and checking input in the screens, the ViewModels, and the repositories means no single missed check lets bad data reach the database. OWASP's MASVS-AUTH-2 control says an app that relies on local authentication must perform it securely according to platform best practices (OWASP Foundation, n.d.-a), and since Scalable has no server, its local sign-in is the only thing protecting a user's history.
 - **Outcome 1 (collaborative environments):** The layered design with clear interfaces is easier for a team to divide up and review, because one developer could work on a screen while another works on a repository, and the fakes let each person test their part independently. Every new class also has a header and comments that explain not only what it does but why.
-- **Outcome 2 (communication):** This narrative and the code review partially meet it, and it will be fully met across the finished ePortfolio and my professional self-assessment.
+- **Outcome 2 (communication):** This narrative and the code review partially meet it, and it is fully met across the finished ePortfolio and my [professional self-assessment](../../#professional-self-assessment).
 - **Outcome 3 (algorithms and data structures)** was not a goal of this enhancement. I deliberately left the linear searches and the full grid redraw in place, since replacing them with indexed data structures is the focus of Enhancement Two.
 
 I did not move the data layer from SQLiteOpenHelper to the Room library, which I had listed in my plan as optional. Because the screens and ViewModels now depend only on the repository interfaces, the SQLite classes could be swapped for Room later without changing any of them.
@@ -178,6 +180,12 @@ Android Developers. (2026, October 5). *Guide to app architecture*. https://deve
 OWASP Foundation. (n.d.-a). *MASVS-AUTH-2*. OWASP Mobile Application Security. https://mas.owasp.org/MASVS/controls/MASVS-AUTH-2/
 
 OWASP Foundation. (n.d.-b). *MASVS-STORAGE-2*. OWASP Mobile Application Security. https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-2/
+
+## How to Run It
+
+1. Download the [project ZIP](Randall_Matthew_Scalable_Enhanced.zip) and unzip it.
+2. Open the `Randall_Matthew_Scalable_Enhanced` folder in a current version of Android Studio and let Gradle finish syncing.
+3. Run the app on an emulator or phone with Android 14 (API 34) or newer.
 
 ## Built With
 

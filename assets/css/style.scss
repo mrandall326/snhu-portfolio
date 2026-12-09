@@ -1,0 +1,37 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+/* Lighter tagline so it is readable against the dark background. */
+header h2 {
+  color: #c4c4c4;
+}
+
+#main_content img,
+#main_content video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* On small screens, wide tables and long links stay inside the page. */
+@media (max-width: 700px) {
+  #main_content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  #main_content td img {
+    max-width: none;
+  }
+
+  #main_content a,
+  #main_content code {
+    overflow-wrap: anywhere;
+  }
+
+  #main_content pre code {
+    overflow-wrap: normal;
+  }
+}
