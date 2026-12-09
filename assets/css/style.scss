@@ -1,37 +1,50 @@
 ---
 ---
 
+// A navy color scheme for a more professional look.
+$header-bg-color: #1f3a5f;
+$header-bg-color-secondary: #2b5c8a;
+$section-headings-color: #1f3a5f;
+$body-text-color: #333d47;
+$body-link-color: #1d5fa8;
+
 @import "{{ site.theme }}";
 
-/* Lighter tagline so it is readable against the dark background. */
-header h2 {
-  color: #c4c4c4;
+.project-name a,
+.project-name a:hover {
+  color: #fff;
+  text-decoration: none;
 }
 
-#main_content img,
-#main_content video {
+.main-content img,
+.main-content video {
   max-width: 100%;
   height: auto;
 }
 
-/* On small screens, wide tables and long links stay inside the page. */
-@media (max-width: 700px) {
-  #main_content table {
-    display: block;
-    max-width: 100%;
-    overflow-x: auto;
-  }
+.main-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
 
-  #main_content td img {
+/* Keep numbers and their units on one line. */
+.main-content td[style*="right"] {
+  white-space: nowrap;
+}
+
+/* On small screens, long links stay inside the page. */
+@media (max-width: 700px) {
+  .main-content td img {
     max-width: none;
   }
 
-  #main_content a,
-  #main_content code {
+  .main-content a,
+  .main-content code {
     overflow-wrap: anywhere;
   }
 
-  #main_content pre code {
+  .main-content pre code {
     overflow-wrap: normal;
   }
 }
