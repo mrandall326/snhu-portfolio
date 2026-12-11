@@ -6,13 +6,13 @@
 
 | | |
 |---|---|
-| **Original version** | [Browse the CS 360 code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-360-Mobile-Architecture-and-Programming/Randall_Matthew_Scalable) · [CS 360 course page](../../CS-360-Mobile-Architecture-and-Programming) · [Enhancement One](../Enhancement-One), which this enhancement builds on |
+| **Original version** | [Browse the original code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-360-Mobile-Architecture-and-Programming/Randall_Matthew_Scalable) · [Original course page](../../CS-360-Mobile-Architecture-and-Programming) · [Enhancement One](../Enhancement-One), which this enhancement builds on |
 | **Enhanced version** | [Browse the enhanced code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-499-Computer-Science-Capstone/Enhancement-Two/Randall_Matthew_Scalable_Enhanced) · [Download the project as a ZIP](Randall_Matthew_Scalable_Enhanced.zip) |
 | **Code review** | [Watch the code review](../#code-review), where I walk through the original app and plan this enhancement |
 
 ## Before and After at a Glance
 
-| | Before (CS 360 and Enhancement One) | After Enhancement Two (CS 499) |
+| | Before (original and Enhancement One) | After Enhancement Two |
 |---|---|---|
 | **How weigh-ins are stored** | A plain list, newest first. | A `WeightHistory` class that indexes the same weigh-ins in a `TreeMap` by date and a `HashMap` by ID. |
 | **Finding the entry being edited** | Walked the list from the front, O(n). | One hash lookup, O(1) on average. |
@@ -49,7 +49,7 @@ These screenshots are from the enhanced app on my Pixel 9. The first two use the
 
 ### Artifact Description
 
-The artifact for this enhancement is Scalable, the Android weight-tracking app that I built in Java for CS 360: Mobile Architecture and Programming in October 2026 and re-architected into the Model-View-ViewModel pattern for [Enhancement One](../Enhancement-One). Scalable lets a user create an account, log one weigh-in per day in a grid, set a goal weight, and get a text message when they reach that goal, and it keeps everything in a local SQLite database on the phone. Enhancement One changed how the app is organized, while this enhancement changes how it stores, finds, and analyzes a user's weigh-in history once that history is loaded into memory.
+The artifact for this enhancement is Scalable, the Android weight-tracking app that I built in Java for my mobile development class (CS 360: Mobile Architecture and Programming) in October 2026 and re-architected into the Model-View-ViewModel pattern for [Enhancement One](../Enhancement-One). Scalable lets a user create an account, log one weigh-in per day in a grid, set a goal weight, and get a text message when they reach that goal, and it keeps everything in a local SQLite database on the phone. Enhancement One changed how the app is organized, while this enhancement changes how it stores, finds, and analyzes a user's weigh-in history once that history is loaded into memory.
 
 ### Justification for Inclusion
 
@@ -58,7 +58,7 @@ I selected Scalable for this category because a weight log is a data set that gr
 **Before:** both searches started at the front of the list and checked one weigh-in at a time until they found a match or ran out.
 
 ```java
-// WeightLogFragment.java (CS 360)
+// WeightLogFragment.java (original)
 private WeightEntry findById(long id) {
     for (WeightEntry entry : entries) {
         if (entry.getId() == id) {
@@ -83,7 +83,7 @@ To fix the lookups, I added a `WeightHistory` class that keeps the same weigh-in
 **After:** each lookup goes straight to the index built for it.
 
 ```java
-// WeightHistory.java (CS 499)
+// WeightHistory.java (enhanced)
 public WeightEntry findById(long id) {
     return byId.get(id);
 }
@@ -94,7 +94,7 @@ public WeightEntry findByDate(LocalDate date) {
 ```
 
 ```java
-// WeightLogViewModel.java (CS 499)
+// WeightLogViewModel.java (enhanced)
 // Read the history once, so both lookups below use the same snapshot even if a reload
 // finishes on the background thread in between.
 WeightHistory current = history;
@@ -108,7 +108,7 @@ For the grid, I replaced the adapter with a `ListAdapter` that uses `DiffUtil`. 
 **Before:** every change redrew the whole grid.
 
 ```java
-// WeightLogFragment.java (CS 360)
+// WeightLogFragment.java (original)
 @SuppressLint("NotifyDataSetChanged")
 private void refreshScreen() {
     ...
@@ -118,7 +118,7 @@ private void refreshScreen() {
 **After:** the adapter tells `DiffUtil` how to recognize the same weigh-in and when its row needs redrawing, including when the weight before it changed.
 
 ```java
-// WeightEntryAdapter.java (CS 499)
+// WeightEntryAdapter.java (enhanced)
 static final DiffUtil.ItemCallback<Row> DIFF = new DiffUtil.ItemCallback<Row>() {
     @Override
     public boolean areItemsTheSame(@NonNull Row oldRow, @NonNull Row newRow) {
@@ -141,7 +141,7 @@ On top of the indexes, I added a `WeightTrend` class that gives the summary card
 **Before:** the summary card's numbers all came from the single newest weigh-in.
 
 ```java
-// WeightLogFragment.java (CS 360)
+// WeightLogFragment.java (original)
 float latest = entries.get(0).getWeight();
 ...
 binding.summaryMessage.setText(getString(R.string.summary_to_go,
@@ -151,7 +151,7 @@ binding.summaryMessage.setText(getString(R.string.summary_to_go,
 **After:** the trend reads only the last week and the last four weeks out of the tree, then fits a line through the four weeks.
 
 ```java
-// WeightTrend.java (CS 499)
+// WeightTrend.java (enhanced)
 List<WeightEntry> week = history.between(newestDay.minusDays(AVERAGE_DAYS - 1), newestDay);
 Float average = week.size() >= MIN_AVERAGE_ENTRIES
         ? InputValidator.roundWeight((float) mean(week)) : null;
@@ -166,7 +166,7 @@ Line line = Line.fit(month);
 float weeklyRate = (float) (line.slope * 7);
 ```
 
-Following feedback on my Module One plan, I tested the change against a large, varied data set and timed the code before and after. The data set holds ten years of simulated daily weigh-ins, 3,296 entries in all, with a loss and regain pattern, holiday weight gain, a weekly swing, missed days, vacation gaps, and some entries typed in late so their IDs fall out of date order. A benchmark test keeps a word-for-word copy of the original search loops, first checks that the old and new code return the same entry for every query, and then times both at several history sizes. Table 1 shows the results from Android Studio on my computer. The old searches grow in step with the history, about 90 times slower at 32,960 entries than at 365, while the indexed lookups stay between 11 and 48 nanoseconds at every size. Building the indexes costs 0.33 milliseconds for ten years of data, and it happens once per reload rather than once per lookup. In all, the project now has 124 passing unit tests, up from 89 at the end of Enhancement One.
+Following feedback on my enhancement plan, I tested the change against a large, varied data set and timed the code before and after. The data set holds ten years of simulated daily weigh-ins, 3,296 entries in all, with a loss and regain pattern, holiday weight gain, a weekly swing, missed days, vacation gaps, and some entries typed in late so their IDs fall out of date order. A benchmark test keeps a word-for-word copy of the original search loops, first checks that the old and new code return the same entry for every query, and then times both at several history sizes. Table 1 shows the results from Android Studio on my computer. The old searches grow in step with the history, about 90 times slower at 32,960 entries than at 365, while the indexed lookups stay between 11 and 48 nanoseconds at every size. Building the indexes costs 0.33 milliseconds for ten years of data, and it happens once per reload rather than once per lookup. In all, the project now has 124 passing unit tests, up from 89 at the end of Enhancement One.
 
 **Table 1.** Time per lookup before and after Enhancement Two
 
@@ -186,15 +186,15 @@ The trend line brought its own challenges. I had to decide what the card should 
 
 Two details of the design changed from my plan as I built it. My plan said the app would update the indexes in place after a save instead of reloading, but I kept the reload from the database and rebuild the indexes each time, because the database is the source of truth and an index that never changes is safe to share between threads. Rebuilding takes a third of a millisecond for ten years of data, so I judged it the better trade. I had also planned a running-sum sliding window over the whole series for the moving average, but the summary card only shows the current 7-day average, so a single range query over the last seven days gives the same answer in O(log n + k). A running-sum series would make sense if I later add a chart of the full history.
 
-**How I used feedback.** In the feedback on my Module One plan, my instructor suggested using an LLM to generate a large test data set so the change could be measured on realistic data rather than a few hand-entered weigh-ins. That suggestion shaped this enhancement, since it led to the ten-year data set, the benchmark in Table 1, and the demo account. The feedback on this enhancement highlighted the timing tests on a large data set and the extra unit tests, and no changes were requested, so I kept the design as submitted. On this page I carried over the approach from my code review feedback by showing the code before and after each change, along with screenshots of the app running, so the difference can be seen and not just described.
+**How I used feedback.** In the feedback on my enhancement plan, my instructor suggested using an LLM to generate a large test data set so the change could be measured on realistic data rather than a few hand-entered weigh-ins. That suggestion shaped this enhancement, since it led to the ten-year data set, the benchmark in Table 1, and the demo account. The feedback on this enhancement highlighted the timing tests on a large data set and the extra unit tests, and no changes were requested, so I kept the design as submitted. On this page I carried over the approach from my code review feedback by showing the code before and after each change, along with screenshots of the app running, so the difference can be seen and not just described.
 
 ### AI Usage Disclosure
 
-I used Claude, an AI assistant made by Anthropic, for two parts of this enhancement. Following my instructor's suggestion to use an LLM to generate a large test data set, I had Claude write the Python script in [`tools/generate_weigh_ins.py`](https://github.com/mrandall326/snhu-portfolio/blob/main/CS-499-Computer-Science-Capstone/Enhancement-Two/Randall_Matthew_Scalable_Enhanced/tools/generate_weigh_ins.py), which produces the ten years of simulated weigh-ins. The data is synthetic and does not come from any real person, and it is used by the benchmark, the trend tests, and the debug-only demo account. I also had Claude write code for the enhancement, following the design I laid out in my Module One plan and code review, which called for the `TreeMap` and `HashMap` indexes, the move to `ListAdapter` and `DiffUtil`, and the moving average, least-squares trend, and goal projection. I reviewed all of the code before keeping it, ran all 124 unit tests in Android Studio, and tested each change on my phone and an emulator, including adding, editing, and deleting weigh-ins and checking the demo account. I also used Claude to help draft and edit this narrative.
+I used Claude, an AI assistant made by Anthropic, for two parts of this enhancement. Following my instructor's suggestion to use an LLM to generate a large test data set, I had Claude write the Python script in [`tools/generate_weigh_ins.py`](https://github.com/mrandall326/snhu-portfolio/blob/main/CS-499-Computer-Science-Capstone/Enhancement-Two/Randall_Matthew_Scalable_Enhanced/tools/generate_weigh_ins.py), which produces the ten years of simulated weigh-ins. The data is synthetic and does not come from any real person, and it is used by the benchmark, the trend tests, and the debug-only demo account. I also had Claude write code for the enhancement, following the design I laid out in my enhancement plan and code review, which called for the `TreeMap` and `HashMap` indexes, the move to `ListAdapter` and `DiffUtil`, and the moving average, least-squares trend, and goal projection. I reviewed all of the code before keeping it, ran all 124 unit tests in Android Studio, and tested each change on my phone and an emulator, including adding, editing, and deleting weigh-ins and checking the demo account. I also used Claude to help draft and edit this narrative.
 
 ### Course Outcomes
 
-In Module One, I planned for this enhancement to meet Outcomes 3 and 4, and I believe it fully meets both.
+In my enhancement plan, I planned for this enhancement to meet Outcomes 3 and 4, and I believe it fully meets both.
 
 - **Outcome 3 (algorithmic principles and design trade-offs):** I found where the app's cost grew with its data, chose each structure for the operation it actually performs, and backed the choice with measurements instead of only Big O reasoning. I also weighed the trade-offs, such as the extra memory for the second index and the decision to keep a sorted tree rather than a sorted `ArrayList`, which would also allow O(log n) lookups but must shift every later element on each insert or delete.
 - **Outcome 4 (well-founded techniques and tools):** Java's collections framework, `ListAdapter` and `DiffUtil`, and benchmark-backed unit tests are standard professional tools, and the debug-only demo account is a common way to exercise an app with realistic data without shipping test code or test data in the release build.

@@ -6,13 +6,13 @@
 
 | | |
 |---|---|
-| **Original version** | [Browse the CS 360 code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-360-Mobile-Architecture-and-Programming/Randall_Matthew_Scalable) · [CS 360 course page](../../CS-360-Mobile-Architecture-and-Programming) |
+| **Original version** | [Browse the original code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-360-Mobile-Architecture-and-Programming/Randall_Matthew_Scalable) · [Original course page](../../CS-360-Mobile-Architecture-and-Programming) |
 | **Enhanced version** | [Browse the enhanced code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-499-Computer-Science-Capstone/Enhancement-One/Randall_Matthew_Scalable_Enhanced) · [Download the project as a ZIP](Randall_Matthew_Scalable_Enhanced.zip) |
 | **Code review** | [Watch the code review](../#code-review), where I walk through the original app and plan this enhancement |
 
 ## Before and After at a Glance
 
-| | Original (CS 360) | Enhanced (CS 499) |
+| | Original | Enhanced |
 |---|---|---|
 | **Structure** | Logic lived inside the screens. The weight log screen was 535 lines and handled navigation, database calls, goal rules, the summary card, and the text message. | Model-View-ViewModel with a repository layer. The weight log screen only displays data and has no database code. |
 | **Database work** | Most reads and writes ran on the main thread. | Every database call runs on one background thread, and failures are reported as errors. |
@@ -50,7 +50,7 @@ These screenshots are from the enhanced app on my Pixel 9.
 
 ### Artifact Description
 
-The artifact for this enhancement is Scalable, an Android weight-tracking app that I built in Java for CS 360: Mobile Architecture and Programming in October 2026. Scalable lets a user create an account, log one weigh-in per day in a grid, set a goal weight, and opt in to a text message when they reach that goal, and everything it stores stays on the phone in a local SQLite database. The original version already stored passwords as salted PBKDF2 hashes and used parameterized queries, but because I built the app one screen at a time as the course moved through each module, most of its logic ended up living inside the screens themselves.
+The artifact for this enhancement is Scalable, an Android weight-tracking app that I built in Java for my mobile development class (CS 360: Mobile Architecture and Programming) in October 2026. Scalable lets a user create an account, log one weigh-in per day in a grid, set a goal weight, and opt in to a text message when they reach that goal, and everything it stores stays on the phone in a local SQLite database. The original version already stored passwords as salted PBKDF2 hashes and used parameterized queries, but because I built the app one screen at a time as the course moved through each module, most of its logic ended up living inside the screens themselves. The restructured app from this enhancement is also the starting point for [Enhancement Two](../Enhancement-Two).
 
 ### Justification for Inclusion
 
@@ -61,7 +61,7 @@ To improve the artifact, I re-architected it into the Model-View-ViewModel (MVVM
 **Before:** the weight log screen saved a weigh-in itself, on the main thread, and then reloaded everything from the database before it could update the screen.
 
 ```java
-// WeightLogFragment.java (CS 360)
+// WeightLogFragment.java (original)
 private void saveEntry(WeightEntry existing, WeightEntry replaced, LocalDate date, float weight) {
     boolean wasReached = isGoalReached();
     long entryId = existing != null ? existing.getId() : -1L;
@@ -75,7 +75,7 @@ private void saveEntry(WeightEntry existing, WeightEntry replaced, LocalDate dat
 **After:** the ViewModel hands the save to the repository, which runs it on the database thread and calls back with either a result or an error. The screen only reacts to what the ViewModel reports.
 
 ```java
-// WeightLogViewModel.java (CS 499)
+// WeightLogViewModel.java (enhanced)
 weightRepository.saveEntry(userId, entryId, replacedId, date, weight,
         new RepositoryCallback<Boolean>() {
             @Override
@@ -96,7 +96,7 @@ I also added an `InputValidator` class that holds every input rule in one place,
 **Before:** "NaN" parses without an error, and both comparisons in the range check are false for it, so typing "NaN" as a weight got past the check.
 
 ```java
-// WeightEntryDialogFragment.java (CS 360)
+// WeightEntryDialogFragment.java (original)
 weight = Float.parseFloat(getWeightText());
 ...
 if (weight < MIN_WEIGHT || weight > MAX_WEIGHT) {
@@ -108,7 +108,7 @@ if (weight < MIN_WEIGHT || weight > MAX_WEIGHT) {
 **After:** the validator refuses anything that is not a finite number before the range is ever checked.
 
 ```java
-// InputValidator.java (CS 499)
+// InputValidator.java (enhanced)
 float value = Float.parseFloat(text.trim());
 // Java's parser accepts the words "NaN" and "Infinity". Neither is a weight, and NaN
 // would slip past a plain range check because every comparison with it is false.
@@ -120,7 +120,7 @@ The security work centers on a `LoginThrottle` class that locks an account after
 **Before:** for an unknown username, the stored hash is null, so the check returns right away without doing the slow hashing a real account gets.
 
 ```java
-// UserDao.java and PasswordHasher.java (CS 360)
+// UserDao.java and PasswordHasher.java (original)
 return PasswordHasher.verify(password, storedHash) ? userId : NO_USER;
 ...
 public static boolean verify(char[] password, String stored) {
@@ -132,7 +132,7 @@ public static boolean verify(char[] password, String stored) {
 **After:** an unknown username runs one full password hash against a placeholder, gets the same message as a wrong password, and is throttled the same way.
 
 ```java
-// SqliteAuthRepository.java (CS 499)
+// SqliteAuthRepository.java (enhanced)
 // Spend the same time a real check would. The result is ignored on purpose.
 PasswordHasher.verify(password, placeholderHash());
 
@@ -159,11 +159,11 @@ The work also involved trade-offs that I had to think through rather than just c
 
 ### AI Usage Disclosure
 
-I used Claude, an AI assistant made by Anthropic, to write code for this enhancement, following the design I laid out in my Module One plan and code review. That design called for moving the app to MVVM, adding repositories that run the database work on a background thread, gathering the input rules into one validator, and adding the login throttle with its database migration, session expiry, backup rules that leave out the database, and JUnit tests. I reviewed all of the code, ran the full test suite in Android Studio after each stage, ran the migration tests on my phone, and walked through every screen there, including the lockout. I also used Claude to help draft and edit this narrative.
+I used Claude, an AI assistant made by Anthropic, to write code for this enhancement, following the design I laid out in my enhancement plan and code review. That design called for moving the app to MVVM, adding repositories that run the database work on a background thread, gathering the input rules into one validator, and adding the login throttle with its database migration, session expiry, backup rules that leave out the database, and JUnit tests. I reviewed all of the code, ran the full test suite in Android Studio after each stage, ran the migration tests on my phone, and walked through every screen there, including the lockout. I also used Claude to help draft and edit this narrative.
 
 ### Course Outcomes
 
-In Module One, I planned for this enhancement to meet Outcomes 1, 4, and 5, and I believe it fully meets all three.
+In my enhancement plan, I planned for this enhancement to meet Outcomes 1, 4, and 5, and I believe it fully meets all three.
 
 - **Outcome 4 (well-founded techniques and tools):** MVVM, repositories, LiveData, background threading, schema migrations, and automated testing are standard tools in professional Android development, and the 89 unit tests and the migration test show that the changes were verified rather than assumed.
 - **Outcome 5 (security mindset):** The login throttle, the timing fix for unknown usernames, session expiry, and the backup exclusions each close a specific attack the original app allowed, and checking input in the screens, the ViewModels, and the repositories means no single missed check lets bad data reach the database. OWASP's MASVS-AUTH-2 control says an app that relies on local authentication must perform it securely according to platform best practices (OWASP Foundation, n.d.-a), and since Scalable has no server, its local sign-in is the only thing protecting a user's history.
