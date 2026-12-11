@@ -36,10 +36,12 @@ TEST_DATABASE = 'aac_test'
 
 @pytest.fixture(scope='session')
 def settings():
+    """The connection settings, read once from the environment for the whole test session."""
     return config.Settings.from_environment()
 
 
 def _connect_or_skip(account_factory, settings):
+    """Connect with the given account, or skip the test if MongoDB is not running."""
     try:
         account = account_factory()
         shelter = AnimalShelter(account.username, account.password, settings=settings,
@@ -119,6 +121,7 @@ def make_record(rec_num, **overrides):
 
 @pytest.fixture()
 def record_factory():
+    """A helper that builds a valid shelter record, with any fields the test wants to change."""
     return make_record
 
 
@@ -133,4 +136,5 @@ def csv_frame():
 
 @pytest.fixture(scope='session')
 def display_columns():
+    """The columns the dashboard table shows."""
     return shelter_schema.DISPLAY_COLUMNS

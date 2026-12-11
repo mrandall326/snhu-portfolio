@@ -228,6 +228,7 @@ def create_indexes(collection):
 
 
 def main():
+    """Build the accounts, roles, collection, records, and indexes, and report any refusals."""
     settings = config.Settings.from_environment()
     log.info('Setting up %s.%s on %s:%s\n', settings.database, settings.collection,
              settings.host, settings.port)

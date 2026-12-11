@@ -9,6 +9,7 @@
 | **Original version** | [Browse the original code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-340-Client-Server-Development) · [Original course page](../../CS-340-Client-Server-Development) |
 | **Enhanced version** | [Browse the enhanced code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-499-Computer-Science-Capstone/Enhancement-Three/Randall_Matthew_Grazioso_Salvare_Enhanced) · [Download the project as a ZIP](Randall_Matthew_Grazioso_Salvare_Enhanced.zip) · [How to run it](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-499-Computer-Science-Capstone/Enhancement-Three/Randall_Matthew_Grazioso_Salvare_Enhanced#running-it-on-windows) |
 | **Code review** | [Watch the code review](../#code-review), where I walk through the original dashboard and plan this enhancement |
+| **Narrative** | [Download this narrative as a Word document](../Narratives/Randall_Matthew_CS499_5-2_Narrative.docx) |
 
 ## Before and After at a Glance
 
@@ -193,7 +194,7 @@ MongoDB. (n.d.-b). *$regex (query predicate operator)*. MongoDB Manual. https://
 
 MongoDB. (n.d.-c). *Security checklist for self-managed deployments*. MongoDB Manual. https://www.mongodb.com/docs/manual/administration/security-checklist/
 
-OWASP Foundation. (n.d.). *Testing for NoSQL injection*. OWASP Web Security Testing Guide. <https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05.6-Testing_for_NoSQL_Injection>
+OWASP Foundation. (n.d.). *NoSQL injection*. OWASP Web Security Testing Guide. https://wstg.owasp.org/latest/11-Injection/02-NoSQL_Injection/
 
 ## Built With
 

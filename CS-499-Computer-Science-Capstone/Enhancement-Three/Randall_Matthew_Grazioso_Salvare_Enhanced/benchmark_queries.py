@@ -102,6 +102,7 @@ def benchmark_rescue_queries(collection):
             result = explain_find(collection, query, hint)
 
             def run(query=query, hint=hint):
+                """Run the query once and return every match, including reading the results."""
                 cursor = collection.find(query)
                 if hint is not None:
                     cursor = cursor.hint(hint)
@@ -121,11 +122,13 @@ def benchmark_dashboard_load(shelter):
     After:  dashboard_page({}) returns one page of 10 rows plus the counts, computed in MongoDB.
     """
     def before():
+        """Load every record into pandas and count the breeds, the way the CS 340 notebook did."""
         frame = pd.DataFrame.from_records(shelter.read({}))
         frame['breed'].value_counts()
         return len(frame)
 
     def after():
+        """Ask MongoDB for one page of rows plus the chart counts, as the dashboard does now."""
         return shelter.dashboard_page({}, page=0, page_size=10)
 
     return [
@@ -158,6 +161,7 @@ def build_scaled_copy(settings, factor):
 
 
 def markdown_table(rows, columns):
+    """Format rows as a Markdown table, with a (title, formatter) pair per column."""
     header = '| ' + ' | '.join(title for title, _ in columns) + ' |'
     rule = '|' + '|'.join('---' for _ in columns) + '|'
     lines = [header, rule]
@@ -183,6 +187,7 @@ LOAD_COLUMNS = [
 
 
 def main():
+    """Run every benchmark, print the results, and save them to reports/benchmark_results.md."""
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('--scale', type=int, default=0,
                         help='also benchmark a copy of the data this many times larger')

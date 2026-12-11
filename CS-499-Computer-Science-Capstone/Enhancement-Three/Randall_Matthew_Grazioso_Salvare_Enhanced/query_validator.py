@@ -99,6 +99,7 @@ class QueryValidator:
         return query
 
     def _check_filter(self, query, depth):
+        """Check one level of a filter, following $and, $or, and $nor into their sub-filters."""
         if not isinstance(query, dict):
             self._reject('a filter must be a dictionary', query)
         if depth > MAX_DEPTH:
@@ -134,6 +135,7 @@ class QueryValidator:
             self._check_value(field, condition)
 
     def _check_operand(self, field, operator, operand):
+        """Check the value given to a field operator, such as the list for $in."""
         if operator in ('$in', '$nin'):
             if not isinstance(operand, list) or len(operand) > MAX_LIST_LENGTH:
                 self._reject(f'{operator} on {field} needs a list of at most '
@@ -160,6 +162,7 @@ class QueryValidator:
                          f'{type(value).__name__}', field)
 
     def _check_regex(self, field, pattern):
+        """Make sure a pattern is text and short enough that it cannot slow the server down."""
         source = pattern.pattern if isinstance(pattern, (re.Pattern, Regex)) else pattern
         if not isinstance(source, str):
             self._reject(f'the pattern for {field} must be text', field)
@@ -234,11 +237,13 @@ class QueryValidator:
     # ------------------------------------------------------------------ helpers
 
     def _check_field_name(self, field):
+        """Refuse any field name that is not part of a shelter record."""
         if not isinstance(field, str) or field not in self.allowed_fields:
             # Covers '$where' as a top-level key, dotted paths, and simple typos alike.
             self._reject(f'{field!r} is not a field of a shelter record', field)
 
     def _reject_operator(self, operator):
+        """Refuse an operator, naming the ones that can run code on the server."""
         if operator in KNOWN_DANGEROUS:
             self._reject(f'{operator} can run code on the database server and is never allowed',
                          operator)
@@ -246,6 +251,7 @@ class QueryValidator:
 
     @staticmethod
     def _reject(reason, detail):
+        """Log a short form of the rejected input and raise QueryRejected."""
         # Log only a short form of the offending part. Logging the whole input could fill the
         # log or copy something sensitive into it.
         logger.warning('Query rejected: %s (near %.80r)', reason, detail)

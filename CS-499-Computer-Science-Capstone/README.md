@@ -6,13 +6,22 @@ For my capstone, I took work from earlier courses and enhanced it in three areas
 
 ## Code Review
 
-Before starting any of the enhancements, I recorded a code review that walks through the original version of each artifact. In the video, I explain what each program does, go through its code to point out where it could be better structured, faster, or more secure, and lay out the specific changes I planned to make in each of the three categories. Where it helped, I showed the running app next to the code so it's clear how each piece of code affects what the user actually sees.
+Before starting any of the enhancements, I recorded a code review that walks through the original version of each artifact. In the video, I explain what each program does, go through its code to point out where it could be better structured, faster, or more secure, and lay out the specific changes I planned to make in each of the three categories. Where it helped, I showed the running app next to the code so it is clear how each piece of code affects what the user actually sees.
 
 <video controls preload="metadata" width="100%" src="Code-Review/Randall_Matthew_CS499_Code_Review.mp4">
-  Your browser can't play this video here, but you can download it with the link below.
+  Your browser cannot play this video here, but you can download it with the link below.
 </video>
 
 [Watch or download the code review video](Code-Review/Randall_Matthew_CS499_Code_Review.mp4) (about 34 minutes, MP4)
+
+## Documents
+
+These are Word versions of the written work on this site, for anyone who would rather download them.
+
+- [Professional Self-Assessment](Narratives/Randall_Matthew_CS499_7-1_Professional_Self-Assessment.docx)
+- [Enhancement One narrative: Software Design and Engineering](Narratives/Randall_Matthew_CS499_3-2_Narrative.docx)
+- [Enhancement Two narrative: Algorithms and Data Structures](Narratives/Randall_Matthew_CS499_4-2_Narrative.docx)
+- [Enhancement Three narrative: Databases](Narratives/Randall_Matthew_CS499_5-2_Narrative.docx)
 
 ## Enhancement One: Software Design and Engineering
 

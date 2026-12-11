@@ -391,9 +391,11 @@ class AnimalShelter:
         self.client.close()
 
     def __enter__(self):
+        """Return this instance so it can be used in a with statement."""
         return self
 
     def __exit__(self, exc_type, exc_value, traceback):
+        """Close the connection when the with block ends, even if it ended with an error."""
         self.close()
 
 

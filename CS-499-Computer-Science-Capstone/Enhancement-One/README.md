@@ -9,6 +9,7 @@
 | **Original version** | [Browse the original code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-360-Mobile-Architecture-and-Programming/Randall_Matthew_Scalable) · [Original course page](../../CS-360-Mobile-Architecture-and-Programming) |
 | **Enhanced version** | [Browse the enhanced code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-499-Computer-Science-Capstone/Enhancement-One/Randall_Matthew_Scalable_Enhanced) · [Download the project as a ZIP](Randall_Matthew_Scalable_Enhanced.zip) |
 | **Code review** | [Watch the code review](../#code-review), where I walk through the original app and plan this enhancement |
+| **Narrative** | [Download this narrative as a Word document](../Narratives/Randall_Matthew_CS499_3-2_Narrative.docx) |
 
 ## Before and After at a Glance
 

@@ -9,6 +9,7 @@
 | **Original version** | [Browse the original code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-360-Mobile-Architecture-and-Programming/Randall_Matthew_Scalable) · [Original course page](../../CS-360-Mobile-Architecture-and-Programming) · [Enhancement One](../Enhancement-One), which this enhancement builds on |
 | **Enhanced version** | [Browse the enhanced code](https://github.com/mrandall326/snhu-portfolio/tree/main/CS-499-Computer-Science-Capstone/Enhancement-Two/Randall_Matthew_Scalable_Enhanced) · [Download the project as a ZIP](Randall_Matthew_Scalable_Enhanced.zip) |
 | **Code review** | [Watch the code review](../#code-review), where I walk through the original app and plan this enhancement |
+| **Narrative** | [Download this narrative as a Word document](../Narratives/Randall_Matthew_CS499_4-2_Narrative.docx) |
 
 ## Before and After at a Glance
 
@@ -40,7 +41,7 @@ These screenshots are from the enhanced app on my Pixel 9. The first two use the
     </td>
     <td align="center" valign="top" width="33%">
       <img src="screenshots/not-enough-data.png" width="260" alt="Summary card on a new account saying to log 13 more weigh-ins within four weeks to see the trend">
-      <br>With too few weigh-ins, the card says how many more it needs instead of showing a trend it can't support.
+      <br>With too few weigh-ins, the card says how many more it needs instead of showing a trend it cannot support.
     </td>
   </tr>
 </table>

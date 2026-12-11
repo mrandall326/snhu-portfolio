@@ -4,6 +4,8 @@
 
 ## Professional Self-Assessment
 
+*You can also [download the self-assessment as a Word document](CS-499-Computer-Science-Capstone/Narratives/Randall_Matthew_CS499_7-1_Professional_Self-Assessment.docx).*
+
 ### Introduction
 
 My name is Matthew Randall, and I am finishing my Bachelor of Science in Computer Science at Southern New Hampshire University in December 2026. Before this, I was an Army combat medic, and I have been delivering newspapers overnight since 2015. I have kept a 4.0 GPA while doing that job and going to school, and I think that says as much about how I work as any single project does. I am dependable, I learn quickly, and I will say so when I do not know something.
@@ -66,7 +68,7 @@ The repository also holds my work from the rest of the program, organized by cou
 - [CS 340 – Client/Server Development](CS-340-Client-Server-Development) (Completed)
 - [CS 360 – Mobile Architecture and Programming](CS-360-Mobile-Architecture-and-Programming) (Completed)
 - [CS 370 – Current/Emerging Trends in Computer Science](CS-370-Current-Emerging-Trends-in-CS) (Completed)
-- [CS 465 – Full Stack Development](CS-465-Full-Stack-Development) (In Progress, with the code kept in its own [CS-465 repository](https://github.com/mrandall326/CS-465) so each module can have its own branch)
+- [CS 465 – Full Stack Development](CS-465-Full-Stack-Development) (In Progress, with the code kept in a separate private repository while the course is underway)
 - [CS 499 – Computer Science Capstone](CS-499-Computer-Science-Capstone) (In Progress)
 
 ### Skills From the Program
